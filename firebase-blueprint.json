@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "RosterRow": {
+      "title": "RosterRow",
+      "description": "A single staff member's weekly shift roster",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "division": { "type": "string" },
+        "team": { "type": "string" },
+        "days": {
+          "type": "array",
+          "description": "Shifts for Mon to Sun"
+        }
+      },
+      "required": ["id", "name", "division", "team", "days"]
+    },
+    "PantryAssignment": {
+      "title": "PantryAssignment",
+      "description": "Daily cleaner assignment for the pantry",
+      "type": "object",
+      "properties": {
+        "day": { "type": "string" },
+        "assignees": {
+          "type": "array"
+        }
+      },
+      "required": ["day", "assignees"]
+    },
+    "Schedule": {
+      "title": "Schedule",
+      "description": "Full schedule roster for a specific week",
+      "type": "object",
+      "properties": {
+        "weekId": { "type": "string" },
+        "period": { "type": "string" },
+        "locked": { "type": "boolean" },
+        "note": { "type": "string" },
+        "rows": {
+          "type": "array"
+        },
+        "pantry": {
+          "type": "array"
+        },
+        "holidays": {
+          "type": "array"
+        },
+        "holidayNames": {
+          "type": "array"
+        }
+      },
+      "required": ["weekId", "period", "locked", "note", "rows", "pantry"]
+    },
+    "Presence": {
+      "title": "Presence",
+      "description": "Represents an online user session",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "os": { "type": "string" },
+        "browser": { "type": "string" },
+        "lastActive": { "type": "number" }
+      },
+      "required": ["id", "os", "browser", "lastActive"]
+    }
+  },
+  "firestore": {
+    "/schedules/{weekId}": {
+      "schema": "Schedule",
+      "description": "Collection of weekly schedules"
+    },
+    "/presences/{sessionId}": {
+      "schema": "Presence",
+      "description": "Active online sessions"
+    }
+  }
+}

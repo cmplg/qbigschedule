@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Schedules Collection: Allows client read and write
+    match /schedules/{weekId} {
+      allow read, write: if true;
+    }
+
+    // Presences Collection: Allows client read and write for online tracking
+    match /presences/{sessionId} {
+      allow read, write: if true;
+    }
+  }
+}

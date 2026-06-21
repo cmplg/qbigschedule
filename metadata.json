@@ -1,0 +1,6 @@
+{
+  "name": "QBIG XXI Schedule Tracker",
+  "description": "An interactive, mobile-friendly, pastel-themed schedule tracking board for QBIG XXI with collaborative editing, admin locks, and PDF/JPG export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
