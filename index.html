@@ -1,13 +1,98 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>QBIG XXI Schedule Tracker</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YAUDAH IYA</title>
 
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+}
+
+.container{
+    text-align:center;
+}
+
+.text{
+    font-size:18vw;
+    font-weight:900;
+    color:#fff;
+    text-transform:uppercase;
+    animation:
+        bounce 1.2s ease-in-out infinite,
+        glow 2s ease-in-out infinite alternate;
+}
+
+.sub{
+    color:#888;
+    margin-top:15px;
+    font-size:4vw;
+    letter-spacing:4px;
+    animation:fade 2s infinite;
+}
+
+/* Mobile only */
+@media (min-width: 768px){
+    .text{
+        font-size:120px;
+    }
+
+    .sub{
+        font-size:24px;
+    }
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+}
+
+@keyframes glow{
+    from{
+        text-shadow:
+            0 0 10px #fff,
+            0 0 20px #fff;
+    }
+    to{
+        text-shadow:
+            0 0 20px #fff,
+            0 0 40px #00d4ff,
+            0 0 60px #00d4ff;
+    }
+}
+
+@keyframes fade{
+    0%,100%{
+        opacity:.3;
+    }
+    50%{
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="text">YAUDAH IYA</div>
+        <div class="sub">OK SIAP 👍</div>
+    </div>
+</body>
+</html>
